@@ -1,0 +1,13 @@
+main{
+    max-width: 800px;
+    margin: auto;
+}
+.oppgave{
+    list-style-type: lower-latin;
+}
+code, pre{
+  background-color: #eeeeee;
+  border-radius: 3px;
+  font-family: "Courier New", monospace;
+  padding: 0 3px;
+}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pyxel - intro</title>
+    <link rel="stylesheet" href="nettbok.css">
+</head>
+
+<body>
+    <main>
+        <section>
+            <h1>Uke 1: intro til spillprogrammering med Pyxel</h1>
+            <p>
+                For å lage spill i IT2 skal vi bruke Pyxel.
+                Det er en retro spillmotor for Python.
+            </p>
+        </section>
+
+        <section>
+            <h2>1.1 Pyxels brukerveiledning</h2>
+            <p>
+                I dag skal vi bruke
+                <a target="_blank"
+                    href="https://kitao.dev/pyxel/user-guide/">
+                    Pyxels brukerveiledning,
+                </a>
+                den gir en fin introduksjon til Pyxel.
+            </p>
+
+            <h3>Oppgave 1.1</h3>
+            <ol class="oppgave">
+                <li>
+                    Installer Pyxel med <code>pip3 install pyxel</code> (mac)
+                    eller <code>pip install pyxel</code> (windows).
+                </li>
+                <li>
+                    Last ned eksempler med kommandoen
+                    <code>pyxel copy_examples</code>.
+                </li>
+                <li>Kjør eksemplene og studer kodene.</li>
+                <li>Diskuter med sidemannen, forstår dere noe av kodene?</li>
+            </ol>
+
+            <h3>Oppgave 1.2</h3>
+            <ol class="oppgave">
+                <li>
+                    Lag ditt første "spill" med Pyxel
+                    (<a target="_blank"
+                        href="https://kitao.dev/pyxel/user-guide/#s-creating">
+                        https://kitao.dev/pyxel/user-guide/#s-creating
+                    </a>)
+                </li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>1.2 Pyxels dokumentasjon</h2>
+            <p>
+                <a target="_blank"
+                    href="https://kitao.dev/pyxel/api-reference/">
+                    Pyxels dokumentasjon (API Reference)
+                </a>
+                viser en oversikt over alt som er mulig å gjøre i Pyxel.
+                Der er det oversikt over alle figurene som er mulig å tegne,
+                hvilke farger, lyder og musikk som finnes og veldig mye mer.
+            </p>
+            <p>
+                Figuren under (figur 1) er hentet fra dokumentasjonen og viser
+                fargene som er mulig å tegne i Pyxel.
+                Hver farge velges med et tall fra 0 til 15.
+            </p>
+            <figure>
+                <img
+                    src="https://kitao.dev/pyxel/assets/images/05_color_palette.png"
+                    alt="Farger i Pyxel">
+                <figcaption>Figur 1: Farger i Pyxel</figcaption>
+            </figure>
+
+            <h3>Oppgave 1.3</h3>
+            <ol class="oppgave">
+                <li>
+                    Bruk dokumentasjonen og tegn to røde sirkler med radius 25
+                    i posisjonene (50, 50) og (100, 50).
+                    Tips: søk på <code>circle</code>
+                </li>
+                <li>
+                    Tegn
+                    <a href="https://en.wikipedia.org/wiki/Olympic_symbols">
+                        OL-ringene
+                    </a>.
+                </li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>1.3 Bevegelse</h2>
+            <p>
+                For å få til bevegelse i spillene våre kan vi bruke variabler.
+                I koden under brukes <code>kloss_y</code> for å holde styr på
+                klossens y-koordinat.
+            </p>
+            <p>
+                Legg merke til at <code>kloss_y</code> er definert utenfor
+                funksjonene. Slike variabler kalles <i>globale variabler</i>,
+                og vi må bruke nøkkelordet <code>global</code> inne i
+                funksjonene for å kunne bruke de. I spillprogrammering kalles
+                slike globale variabler for spillets <i>state</i>.
+            </p>
+
+            <pre><code>
+import pyxel
+
+pyxel.init(400, 400)
+
+kloss_y = 0
+
+def update():
+    global kloss_y
+    kloss_y += 1
+
+def draw():
+    global ball_y
+    pyxel.cls(0)
+    pyxel.rect(50, kloss_y, 25, 25, 8)
+
+pyxel.run(update, draw)
+            </code></pre>
+
+            <h3>Oppgave 1.4</h3>
+            <ol class="oppgave">
+                <li>
+                    Lag en animasjon med minst tre snøfnugg (hvite sirkler)
+                    som faller nedover spillvinduet.
+                </li>
+                <li>
+                    Utfordring: lag en animasjon med 100 snøfnugg som faller
+                    ned.
+                </li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>1.4 Input</h2>
+
+            <p>
+                Pyxel har variabler og funksjoner for musens posisjon og
+                hvilke knapper som til en hver tid er trykket på.
+            </p>
+
+            <h3>Musepekeren</h3>
+            <p>
+                Eksempelet under bruker variablene for musepekerens posisjon
+                (<code>pyxel.mouse_x</code> og <code>pyxel.mouse_y</code>)
+                for å oppdetere ballens posisjon, slik at ballen følger etter
+                musen.
+            </p>
+
+            <pre><code>
+import pyxel
+
+pyxel.init(400, 400)
+
+ball_x = 20
+ball_y = 20
+
+def update():
+   global ball_x, ball_y
+   ball_x = pyxel.mouse_x
+   ball_y = pyxel.mouse_y
+
+def draw():
+    global ball_x, ball_y
+    pyxel.circ(ball_x, ball_y, 25, 7)
+
+pyxel.run(update, draw)
+            </code></pre>
+
+            <h3>Tastetrykk</h3>
+            <p>
+                Funksjonen <code>pyxel.btnp(key, hold=1, repeat=1)</code>
+                gir <code>True</code> eller <code>False</code> hvis en tast
+                er trykket på eller ikke. I eksempelet under flyttes en ball
+                med venstre og høyre piltast.
+                <code>hold=1, repeat=1</code> bestemmer om knappen skal
+                kunne holdes inne. Hvis det bare skal være mulig å trykke én
+                gang, må de settes til <code>hold=0, repeat=0</code>
+            </p>
+
+            <pre><code>
+import pyxel
+
+pyxel.init(400, 400)
+
+ball_x = 20
+ball_y = 190
+
+def update():
+global ball_x, ball_y
+if pyxel.btnp(pyxel.KEY_LEFT, hold=1, repeat=1):
+ball_x -= 5
+if pyxel.btnp(pyxel.KEY_RIGHT, hold=1, repeat=1):
+ball_x += 5
+
+def draw():
+global ball_x, ball_y
+pyxel.cls(3)
+pyxel.circ(ball_x, ball_y, 20, 10)
+
+pyxel.run(update, draw)
+            </code></pre>
+
+            <h3>Oppgave 1.5</h3>
+            <ul>
+                <li>Lag en juleanimasjon som minst inneholder:</li>
+                <ul>
+                    <li>Et juletre</li>
+                    <li>Noe som beveger seg</li>
+                    <li>Input fra mus og/eller tastatur</li>
+                </ul>
+                <li>Bonus (bruk dokumentasjonen):</li>
+                <ul>
+                    <li>Lyder</li>
+                    <li>Bilder</li>
+                    <li>++</li>
+                </ul>
+            </ul>
+        </section>
+
+        <section>
+            <h3>Neste uke</h3>
+            <p>Neste uke skal vi jobbe med kollisjoner.</p>
+        </section>
+    </main>
+
+</body>
+
+</html>
